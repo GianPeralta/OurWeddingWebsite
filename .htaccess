@@ -1,0 +1,2 @@
+ErrorDocument 404 https://www.gianlovesnemie.com/index.php
+php_value date.timezone Asia/Manila

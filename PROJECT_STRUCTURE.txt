@@ -1,0 +1,108 @@
+# Wedding Website - Clean Structure
+
+## 📁 Essential Files Only
+
+Your production-ready wedding website structure:
+
+```
+📦 c:\xampp\htdocs (Production Ready)
+│
+├── 📄 index.php              ← Homepage
+├── 📄 story.php              ← Our Story page
+├── 📄 details.php            ← Wedding Details
+├── 📄 entourage.php          ← Entourage page
+├── 📄 gallery.php            ← Photo Gallery
+├── 📄 rsvp.php               ← RSVP Form (with authentication)
+├── 📄 logout.php             ← Logout handler
+├── 📄 check_guest.php        ← Guest authentication API
+├── 📄 submit_rsvp.php        ← RSVP submission API
+├── 📄 admin-guests.php       ← Admin panel (optional)
+├── 📄 .htaccess              ← Apache config
+│
+├── 🎵 Christina Perri - A Thousand Years (PianoCello Cover).mp3
+├── 🖼️ logo.png
+├── 🖼️ logo2.png
+├── 🖼️ circular-logo.png
+│
+├── 📁 includes/
+│   ├── config.php            ← Site constants & session
+│   ├── db_config.php         ← Database connection (auto-detects local/prod)
+│   ├── db_config_production.php ← Backup production config
+│   ├── header.php            ← Reusable header
+│   ├── footer.php            ← Reusable footer
+│   └── functions.php         ← Helper functions
+│
+├── 📁 scripts/
+│   ├── main.js               ← Main website JS (countdown, animations, music)
+│   ├── guest-auth.js         ← Guest authentication & form locking
+│   └── rsvp-handler.js       ← RSVP form submission
+│
+├── 📁 styles/
+│   ├── main.css              ← Main website styles
+│   ├── animations.css        ← Animations & transitions
+│   ├── guest-auth.css        ← Guest authentication UI
+│   └── (other CSS files)
+│
+├── 📁 imgs/
+│   └── (wedding photos, backgrounds, etc.)
+│
+└── 📁 fonts/
+    └── (custom fonts)
+```
+
+## 🗑️ Removed Files
+
+All unnecessary files have been cleaned up:
+
+### Removed Documentation (.md):
+- ❌ COUPLE_MATCHING_GUIDE.md
+- ❌ IMPLEMENTATION_SUMMARY.md
+- ❌ INFINITYFREE_SETUP.md
+- ❌ RSVP_QUICK_REFERENCE.md
+- ❌ RSVP_SETUP_GUIDE.md
+
+### Removed SQL Files:
+- ❌ database_schema.sql (tables already created)
+- ❌ insert_guests.sql (guests already imported)
+- ❌ update_couples.sql
+
+### Removed Test Files:
+- ❌ test_couple_matching.php
+- ❌ test_db_connection.php
+- ❌ test_rsvp_system.php
+- ❌ insert_guests.php (demo script)
+
+### Removed Obsolete Files:
+- ❌ guests.php (old hardcoded array - now using database)
+
+## ✅ What's Left
+
+**Core Website Pages (8):**
+- index.php, story.php, details.php, entourage.php
+- gallery.php, rsvp.php, logout.php, admin-guests.php
+
+**Backend API (2):**
+- check_guest.php (authentication)
+- submit_rsvp.php (RSVP processing)
+
+**Assets (3):**
+- Music file, 3 logos
+
+**System Folders (4):**
+- includes/ (PHP configs)
+- scripts/ (JavaScript)
+- styles/ (CSS)
+- imgs/ (images)
+- fonts/ (typography)
+
+## 🚀 Ready for Deployment
+
+Your website is now clean and production-ready! 
+
+**To deploy to InfinityFree:**
+1. Upload all remaining files via FTP
+2. Database is already configured
+3. Tables already exist with 40 guests
+4. Everything should work immediately! 🎉
+
+**Important:** Keep `includes/db_config.php` - it auto-detects environment!

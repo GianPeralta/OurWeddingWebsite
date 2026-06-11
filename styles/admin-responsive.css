@@ -1,0 +1,435 @@
+/**
+ * Admin Pages - Responsive Design
+ * Mobile and Tablet optimizations for admin dashboard, login, gatekeeping, and guest pages
+ */
+
+/* ==========================================
+   COMMON RESPONSIVE UTILITIES
+   ========================================== */
+
+/* Ensure proper touch targets on mobile */
+@media (max-width: 768px) {
+    button,
+    a.button,
+    .btn,
+    input[type="submit"],
+    input[type="button"] {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* ==========================================
+   VIEWPORT-SPECIFIC BREAKPOINTS
+   ========================================== */
+
+/* Extra Small Devices (phones, less than 360px) */
+@media (max-width: 360px) {
+    body {
+        font-size: 14px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.25rem;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+}
+
+/* Small Devices (phones, 361px to 480px) */
+@media (min-width: 361px) and (max-width: 480px) {
+    body {
+        font-size: 15px;
+    }
+}
+
+/* Medium Small Devices (large phones, 481px to 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+}
+
+/* Tablets (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        max-width: 95%;
+    }
+}
+
+/* ==========================================
+   COMMON ADMIN COMPONENTS
+   ========================================== */
+
+/* Header Responsive */
+@media (max-width: 768px) {
+    .admin-header,
+    .dashboard-header,
+    .gatekeeping-header {
+        padding: 1rem !important;
+    }
+    
+    .header-title,
+    .dashboard-title {
+        font-size: 1.5rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-header,
+    .dashboard-header {
+        padding: 0.85rem !important;
+    }
+    
+    .header-title,
+    .dashboard-title {
+        font-size: 1.25rem !important;
+    }
+}
+
+/* Button Groups Responsive */
+@media (max-width: 768px) {
+    .button-group,
+    .dashboard-actions,
+    .header-actions {
+        flex-wrap: wrap;
+        gap: 0.5rem !important;
+    }
+    
+    .button-group > *,
+    .dashboard-actions > *,
+    .header-actions > * {
+        flex: 1 1 auto;
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .button-group,
+    .dashboard-actions,
+    .header-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .button-group > *,
+    .dashboard-actions > *,
+    .header-actions > * {
+        width: 100%;
+    }
+}
+
+/* Table Responsive - Horizontal Scroll */
+@media (max-width: 768px) {
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .table-responsive {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    table {
+        min-width: 600px;
+    }
+}
+
+/* Card Grids Responsive */
+@media (max-width: 1024px) {
+    .stats-grid,
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid,
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.75rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid,
+    .card-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Form Responsive */
+@media (max-width: 768px) {
+    .form-grid,
+    .filters-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+    
+    input,
+    select,
+    textarea {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}
+
+/* Modal/Dialog Responsive */
+@media (max-width: 768px) {
+    .modal,
+    .dialog,
+    .popup {
+        width: 95% !important;
+        max-width: 95% !important;
+        margin: 1rem auto !important;
+    }
+}
+
+/* ==========================================
+   UTILITY CLASSES FOR RESPONSIVE BEHAVIOR
+   ========================================== */
+
+/* Hide on mobile */
+.hide-mobile {
+    display: initial;
+}
+
+@media (max-width: 768px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+/* Show only on mobile */
+.show-mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .show-mobile {
+        display: initial !important;
+    }
+}
+
+/* Hide on tablet */
+.hide-tablet {
+    display: initial;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hide-tablet {
+        display: none !important;
+    }
+}
+
+/* Show only on tablet */
+.show-tablet {
+    display: none;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .show-tablet {
+        display: initial !important;
+    }
+}
+
+/* Stack on mobile */
+@media (max-width: 768px) {
+    .stack-mobile {
+        flex-direction: column !important;
+    }
+    
+    .stack-mobile > * {
+        width: 100% !important;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Full width on mobile */
+@media (max-width: 768px) {
+    .full-width-mobile {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE SPACING
+   ========================================== */
+
+@media (max-width: 768px) {
+    .padding-responsive {
+        padding: 1rem !important;
+    }
+    
+    .margin-responsive {
+        margin: 1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .padding-responsive {
+        padding: 0.75rem !important;
+    }
+    
+    .margin-responsive {
+        margin: 0.75rem !important;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE TYPOGRAPHY
+   ========================================== */
+
+@media (max-width: 768px) {
+    .responsive-text-lg {
+        font-size: 1.25rem !important;
+    }
+    
+    .responsive-text-md {
+        font-size: 1rem !important;
+    }
+    
+    .responsive-text-sm {
+        font-size: 0.875rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .responsive-text-lg {
+        font-size: 1.1rem !important;
+    }
+    
+    .responsive-text-md {
+        font-size: 0.95rem !important;
+    }
+    
+    .responsive-text-sm {
+        font-size: 0.8rem !important;
+    }
+}
+
+/* ==========================================
+   TOUCH-FRIENDLY ENHANCEMENTS
+   ========================================== */
+
+@media (hover: none) and (pointer: coarse) {
+    /* Increase tap targets for touch devices */
+    button,
+    a,
+    input[type="button"],
+    input[type="submit"],
+    .clickable {
+        min-height: 48px;
+        min-width: 48px;
+        padding: 0.75rem 1rem;
+    }
+    
+    /* Remove hover effects on touch devices */
+    *:hover {
+        transition: none;
+    }
+}
+
+/* ==========================================
+   LANDSCAPE ORIENTATION FIXES
+   ========================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    /* Reduce vertical spacing in landscape mode */
+    body {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+    
+    .header,
+    .admin-header,
+    .dashboard-header {
+        padding: 0.75rem !important;
+    }
+    
+    .modal,
+    .dialog {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+/* ==========================================
+   PRINT STYLES FOR ADMIN PAGES
+   ========================================== */
+
+@media print {
+    /* Hide non-essential elements */
+    .no-print,
+    .header-actions,
+    .dashboard-actions,
+    button,
+    .filter-pills {
+        display: none !important;
+    }
+    
+    /* Optimize for print */
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt;
+    }
+    
+    .table-container {
+        box-shadow: none !important;
+        border: 1px solid #000;
+    }
+    
+    table {
+        page-break-inside: auto;
+    }
+    
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+    
+    /* Expand for print */
+    .container,
+    .admin-dashboard {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY IMPROVEMENTS
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        border: 2px solid currentColor !important;
+    }
+    
+    .status-badge {
+        border: 2px solid currentColor !important;
+    }
+}

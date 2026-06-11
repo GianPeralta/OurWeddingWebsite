@@ -1,0 +1,184 @@
+<?php
+/**
+ * RSVP Submission Handler
+ * Processes RSVP form submissions and stores responses in the database
+ */
+
+require_once 'includes/config.php';
+
+header('Content-Type: application/json');
+
+// Only accept POST requests
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['success' => false, 'message' => 'Method not allowed']);
+    exit;
+}
+
+// Check if user is authenticated
+if (!isset($_SESSION['authenticated']) || $_SESSION['authenticated'] !== true) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Unauthorized. Please login first.']);
+    exit;
+}
+
+// Get POST data
+$input = json_decode(file_get_contents('php://input'), true);
+
+// Validate required fields (removed firstName and lastName)
+$required_fields = ['email', 'attending'];
+foreach ($required_fields as $field) {
+    if (!isset($input[$field]) || empty(trim($input[$field]))) {
+        echo json_encode(['success' => false, 'message' => "Missing required field: $field"]);
+        exit;
+    }
+}
+
+// Extract and sanitize data
+$guest_id = $_SESSION['guest_id'];
+$guest_name = $_SESSION['guest_name']; // Get name from session
+$name_parts = explode(' ', $guest_name, 2);
+$first_name = $name_parts[0];
+$last_name = isset($name_parts[1]) ? $name_parts[1] : '';
+$email = trim($input['email']);
+$phone = isset($input['phone']) ? trim($input['phone']) : null;
+$attending = $input['attending'] === 'yes' ? 'attending' : 'not_attending';
+$guest_count = isset($input['guestCount']) ? intval($input['guestCount']) : 1;
+$guest_names = isset($input['guestNames']) ? trim($input['guestNames']) : null;
+$meal_choice = isset($input['mealChoice']) ? trim($input['mealChoice']) : null;
+$dietary_restrictions = isset($input['dietaryRestrictions']) ? trim($input['dietaryRestrictions']) : null;
+$message = isset($input['message']) ? trim($input['message']) : null;
+$song_requests = isset($input['songRequests']) ? trim($input['songRequests']) : null;
+$transportation = isset($input['transportation']) ? trim($input['transportation']) : null;
+
+// Events attending (comma-separated string)
+$events_attending = null;
+if (isset($input['events']) && is_array($input['events'])) {
+    $events_attending = implode(',', $input['events']);
+}
+
+// Check if guest already responded
+$check_stmt = $conn->prepare("SELECT id FROM rsvp_responses WHERE guest_id = ?");
+$check_stmt->bind_param("i", $guest_id);
+$check_stmt->execute();
+$check_result = $check_stmt->get_result();
+
+if ($check_result->num_rows > 0) {
+    // Update existing RSVP
+    $rsvp = $check_result->fetch_assoc();
+    $rsvp_id = $rsvp['id'];
+    $check_stmt->close();
+    
+    $update_stmt = $conn->prepare("
+        UPDATE rsvp_responses 
+        SET first_name = ?, 
+            last_name = ?, 
+            email = ?, 
+            phone = ?,
+            rsvp_status = ?,
+            guest_count = ?,
+            guest_names = ?,
+            events_attending = ?,
+            meal_choice = ?,
+            dietary_restrictions = ?,
+            transportation = ?,
+            message = ?,
+            song_requests = ?,
+            updated_at = NOW()
+        WHERE id = ?
+    ");
+    
+    $update_stmt->bind_param(
+        "sssssississsi",
+        $first_name,
+        $last_name,
+        $email,
+        $phone,
+        $attending,
+        $guest_count,
+        $guest_names,
+        $events_attending,
+        $meal_choice,
+        $dietary_restrictions,
+        $transportation,
+        $message,
+        $song_requests,
+        $rsvp_id
+    );
+    
+    if ($update_stmt->execute()) {
+        $update_stmt->close();
+        echo json_encode([
+            'success' => true,
+            'message' => 'Your RSVP has been updated successfully!',
+            'action' => 'updated'
+        ]);
+    } else {
+        $update_stmt->close();
+        echo json_encode([
+            'success' => false,
+            'message' => 'Error updating RSVP: ' . $conn->error
+        ]);
+    }
+    
+} else {
+    // Insert new RSVP
+    $check_stmt->close();
+    
+    $insert_stmt = $conn->prepare("
+        INSERT INTO rsvp_responses (
+            guest_id,
+            first_name,
+            last_name,
+            email,
+            phone,
+            rsvp_status,
+            guest_count,
+            guest_names,
+            events_attending,
+            meal_choice,
+            dietary_restrictions,
+            transportation,
+            message,
+            song_requests,
+            created_at,
+            updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
+    ");
+    
+    $insert_stmt->bind_param(
+        "isssssississss",
+        $guest_id,
+        $first_name,
+        $last_name,
+        $email,
+        $phone,
+        $attending,
+        $guest_count,
+        $guest_names,
+        $events_attending,
+        $meal_choice,
+        $dietary_restrictions,
+        $transportation,
+        $message,
+        $song_requests
+    );
+    
+    if ($insert_stmt->execute()) {
+        $insert_stmt->close();
+        echo json_encode([
+            'success' => true,
+            'message' => 'Thank you for your RSVP! We can\'t wait to celebrate with you!',
+            'action' => 'created'
+        ]);
+    } else {
+        $insert_stmt->close();
+        echo json_encode([
+            'success' => false,
+            'message' => 'Error saving RSVP: ' . $conn->error
+        ]);
+    }
+}
+
+$conn->close();
+?>
